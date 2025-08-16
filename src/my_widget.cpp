@@ -1,7 +1,7 @@
 #include "my_widget.h"
 
 MyWidget::MyWidget(QWidget *parent) : QWidget(parent) {
-    label = new QLabel("VALUE", this);
+    label = new QLabel("VALUE: 0", this);
     button = new QPushButton("Click me", this);
 
     QVBoxLayout *layout = new QVBoxLayout();
@@ -14,6 +14,6 @@ MyWidget::MyWidget(QWidget *parent) : QWidget(parent) {
 
 void MyWidget::onButtonClicked() {
     val++;
-    std::string val_str = std::to_string(val);
+    std::string val_str = "VALUE: " + std::to_string(val);
     label->setText(val_str.c_str());
 }
